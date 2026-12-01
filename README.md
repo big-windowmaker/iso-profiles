@@ -104,7 +104,7 @@ find bigcommunity/wmaker -type l -printf '%p -> %l\n'
 
 ## Pacotes da edição
 
-`Packages-Desktop` tem 267 pacotes, agrupados por comentários. Os do Big
+`Packages-Desktop` tem 272 pacotes, agrupados por comentários. Os do Big
 WindowMaker vêm do repositório local montado pelo
 [build-iso](https://github.com/big-windowmaker/build-iso) com os artefatos
 de CI dos repositórios da organização; o resto, dos repositórios
@@ -118,7 +118,7 @@ BigCommunity, BigLinux e Manjaro.
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
 | Tela de login | `wdm`; `lightdm` e `lightdm-slick-greeter` (desabilitados) |
 | Arquivos | `thunar-git` (master do Xfce, com o `libxfce4ui` 4.21 como dependência) e os plugins do Thunar, `tumbler`, `catfish`, `xarchiver` |
-| Aplicativos | Firefox, LibreOffice, Kate, Papers, Spectacle, BigCam, Steam, apps do BigLinux (`biglinux-settings`, `big-pkg-installer`, `ashyterm`...) |
+| Aplicativos | Firefox, LibreOffice, Kate, Papers, Spectacle, BigCam, Steam, Filelight (uso do disco), Timeshift (cópias do sistema, vem do `shared/Packages-Root`), apps do BigLinux (`biglinux-settings`, `big-pkg-installer`, `ashyterm`...) |
 
 `Desktop-remove` tira das listas comuns `mesa-demos`, `lib32-mesa-demos`,
 o `vim`/`vi` e as bibliotecas do FFADO; `Root-remove` tira

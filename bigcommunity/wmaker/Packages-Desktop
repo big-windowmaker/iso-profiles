@@ -120,6 +120,9 @@ big-video-player
 exo
 gnome-calculator
 gnome-disk-utility
+# Uso do disco por pasta (anéis); o Timeshift (cópias do sistema) vem do
+# shared/Packages-Root
+filelight
 # Webcam: BigCam (no lugar do guvcview)
 bigcam
 indicator-sound-switcher
