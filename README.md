@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/edi%C3%A7%C3%A3o-bigcommunity%2Fwmaker-2d85c6" alt="Edição bigcommunity/wmaker">
   <a href="https://github.com/big-comm/iso-profiles"><img src="https://img.shields.io/badge/upstream-BigCommunity-2d85c6" alt="Upstream: BigCommunity"></a>
-  <img src="https://img.shields.io/badge/ISO-Beta%201-2d85c6" alt="ISO Beta 1">
+  <img src="https://img.shields.io/badge/ISO-Beta-2d85c6" alt="ISO Beta">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ sessão live e no sistema instalado e o instalador Calamares com o perfil
 |---|---|
 | Máquina live | `big-windowmaker` |
 | Usuário live | `bigwindowmaker`, senha `big` (só na live) |
-| Tela de login | wdm, na live e no sistema instalado; LightDM instalado e desabilitado |
+| Tela de login | wdm no sistema instalado; a live entra direto, por ele; LightDM instalado e desabilitado |
 | Sessões | *Big WindowMaker Live* (assistente + Window Maker, só na live), Big WindowMaker (X11) e Big WindowMaker Wayland |
 | Instalador | Calamares, perfil `bigwindowmaker` (escolhido por `live-overlay/etc/biglinux-livecd/profile`) |
 | Nome do sistema | "Big WindowMaker, based on BigLinux" (`big-wm-name`) |
@@ -61,7 +61,7 @@ sessão live e no sistema instalado e o instalador Calamares com o perfil
 | `profile.conf` | arquivo da edição | `displaymanager="wdm"`, máquina, usuário e senha live, serviços do sistema instalado e os desligados na live |
 | `Desktop-remove`, `Root-remove` | arquivos da edição | o que sai das listas comuns (`vim`, `mesa-demos`, `plymouth-theme-community`, `bigcommunity-name`...) |
 | `Packages-Root`, `Packages-Live`, `Packages-Mhwd`, `user-repos.conf` | **links** para `../../shared/` | base, pacotes só da live (Calamares, `biglinux-livecd`), drivers e repositórios: iguais em todas as edições |
-| `live-overlay/etc/wdm/` | arquivos da edição | `wdm-config` da live (sessão padrão `x11/big-wm-live`) e `live-help.txt` (ajuda F1 com usuário e senha) |
+| `live-overlay/etc/wdm/` | arquivos da edição | `wdm-config` da live (login automático, sessão padrão `x11/big-wm-live`) e `live-help.txt` (ajuda F1 com usuário e senha) |
 | `live-overlay/usr/share/xsessions/big-wm-live.desktop` | arquivo da edição | a sessão *Big WindowMaker Live*, que executa `startbiglive` |
 | `live-overlay/etc/biglinux-livecd/profile` | arquivo da edição | o perfil `bigwindowmaker` do instalador |
 | `live-overlay/etc/xdg/autostart/big-wm-locker.desktop`, `live-overlay/etc/issue` | arquivos da edição | sem bloqueio de tela automático na live; nome no console |
@@ -80,22 +80,19 @@ find bigcommunity/wmaker -type l -printf '%p -> %l\n'
 
 ## Sessão live e tela de login (wdm)
 
-> [!NOTE]
-> O wdm na live vale a partir da próxima ISO (perfil de 13/11/2026). As
-> ISOs publicadas até 12/11 usam LightDM com login automático e o usuário
-> `community` (senha `big`).
-
 - `profile.conf` tem `displaymanager="wdm"`: o manjaro-tools habilita o
-  `wdm.service` na imagem. O wdm não tem login automático.
-- A tela abre na lista de usuários com **bigwindowmaker** escolhido; a senha
-  é **big** e F1 mostra a ajuda (`live-help.txt`, em português e inglês).
+  `wdm.service` na imagem.
+- No boot a live entra direto com o usuário **bigwindowmaker**
+  (`wdmAutoLogin` no `wdm-config` da live). Ao sair da sessão, a tela de login
+  aparece: a senha é **big** e F1 mostra a ajuda (`live-help.txt`, em
+  português e inglês).
 - A sessão padrão da live é **Big WindowMaker Live**
   (`x11/big-wm-live`): o `startbiglive` do `biglinux-livecd` abre o
   assistente (idioma, teclado, tema) e depois o Window Maker. As sessões X11
   e Wayland normais também aparecem na lista.
 - O `wdm-config` da live é o do pacote
   ([packages/wdm](https://github.com/big-windowmaker/packages/tree/main/wdm))
-  com a sessão padrão e a ajuda trocadas; o sistema instalado usa o do pacote.
+  com o login automático, a sessão padrão e a ajuda trocados; o sistema instalado usa o do pacote.
 - Na instalação, o módulo `services` do Calamares (perfil `bigwindowmaker`)
   habilita o `wdm` antes dos outros gerenciadores de login. O LightDM e o
   slick-greeter continuam instalados e desabilitados (o módulo
@@ -147,15 +144,15 @@ flowchart LR
 O [build-iso](https://github.com/big-windowmaker/build-iso) junta os pacotes
 dos outros repositórios num repositório local, confere que este perfil
 resolve (simulação do pacman), roda os testes deste repositório, gera a ISO
-com o motor da BigLinux e a inicia em máquinas virtuais (BIOS e UEFI): login
-pelo wdm na live, sessão Window Maker, instalação pelo Calamares e login no
+com o motor da BigLinux e a inicia em máquinas virtuais (BIOS e UEFI): entrada
+direta na live, sessão Window Maker, instalação pelo Calamares e login no
 sistema instalado. O lint do build-iso também confere os links simbólicos da
 edição (`scripts/check-symlinks.sh`) e que os pacotes do repositório local
 estão em `Packages-Desktop`.
 
 ## Capturas da ISO
 
-ISO de teste (Alpha), máquina virtual, 06/11/2026:
+Beta 1 em máquina virtual, 27/11/2026:
 
 | | |
 |---|---|
@@ -167,7 +164,7 @@ ISO de teste (Alpha), máquina virtual, 06/11/2026:
 ## Testar
 
 ```sh
-python -m pytest tests     # 76 testes, menos de 1 s
+python -m pytest tests     # 98 testes, menos de 1 s
 ```
 
 | Arquivo | O que garante |
@@ -175,13 +172,19 @@ python -m pytest tests     # 76 testes, menos de 1 s
 | `test_grub_contracts.py` | menu do GRUB da live (comum a todas as edições): argumentos de boot, módulos, entradas, temas |
 | `test_wmaker_grub_nome.py` | a entrada 1 diz "Big WindowMaker"; `kernels.cfg` e catálogos da edição em dia com o `shared/` (senão, rode `grub-i18n/gerar.sh`) |
 | `test_wmaker_boot_theme.py` | temas do GRUB e do Plymouth do sistema instalado |
-| `test_wmaker_login_live.py` | login da live pelo wdm: `displaymanager`, usuário e senha, sessão padrão e ajuda |
+| `test_wmaker_login_live.py` | entrada direta da live pelo wdm: `displaymanager`, login automático, usuário e senha, sessão padrão e ajuda |
 | `test_wmaker_nome.py` | nome do sistema (`big-wm-name` no lugar do `bigcommunity-name`) e perfil `bigwindowmaker` do instalador |
 | `test_wmaker_pacman_conf.py` | o `pacman.conf` da edição é o do `shared/` mais o `[big-wm]` antes de todos, sem `IgnorePkg`; o `big-wm-keyring` está na lista de pacotes |
 | `test_wmaker_root_theme.py` | programas como root (GParted, Timeshift) com o visual do Window Maker |
 | `test_wmaker_sob_demanda.py` | ModemManager sob demanda e serviços do usuário que não seguram o login |
 | `test_wmaker_thunar.py` | `thunar-git` no lugar do `thunar`, com os plugins |
 | `test_wmaker_big_keyboard.py` | `big-keyboard` com o `game-devices-udev` (acesso ao `/dev/uinput`) |
+| `test_wmaker_keyring.py` | GNOME Keyring nas duas sessões, para os programas guardarem senhas |
+| `test_wmaker_coredump.py` | travamentos registrados (`coredumpctl`), com limite de tamanho |
+| `test_wmaker_maquina_teste.py` | firewall ligado, só com Samba, mDNS e SSH, e o `ufw.conf` em ASCII |
+| `test_wmaker_usb_sync.py` | nenhum conflito entre os pacotes da edição e os do `shared/` (sincronização de USB) |
+| `test_wmaker_utilitarios.py` | Timeshift e Filelight no sistema instalado |
+| `test_wmaker_vesa.py` | placa de vídeo sem driver KMS abre a tela de login pelo VESA |
 
 Os testes também rodam no lint do build-iso antes de cada ISO.
 
@@ -240,7 +243,7 @@ bigcommunity/   <- one directory per edition; the rest is symlinks into shared/
 ```
 
 No CI generates `bigcommunity/`: everything here is edited by hand. What keeps
-it from being duplicated is **symlinks** — 140 of them today. Each edition's
+it from being duplicated is **symlinks** — 89 of them today. Each edition's
 `Packages-Root`, `Packages-Live`, `Packages-Mhwd` and `user-repos.conf` point at
 `../../shared/`, and the overlays link directory by directory
 (`live-overlay/usr`, `desktop-overlay/etc`, …). Editing `shared/Packages-Root`
@@ -324,7 +327,7 @@ That menu's contracts (boot arguments, module blacklist, expected entries,
 themes present) are covered by tests:
 
 ```bash
-pytest tests/     # 76 tests, ~0.4 s
+pytest tests/     # 98 tests, ~0.4 s
 ```
 
 Run them after touching anything under `live-overlay/`.
