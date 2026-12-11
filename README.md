@@ -109,7 +109,7 @@ BigCommunity, BigLinux e Manjaro.
 
 | Grupo | Pacotes |
 |---|---|
-| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `wmake-zones`, `windowmaker`, `wlmaker` |
+| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `wmake-zones`, `windowmaker`, `wlmaker` |
 | Aparência | `onestepback-gtk-theme` (GTK), `qtstep-kvantum` e `kvantum-qt5` (Qt), `retrothemes-firefox` (Firefox), `gtk-nocsd`, `grub-theme-big-wm`, `plymouth-theme-big-wm` |
 | Dockapps | padrão do Dock: `wmclock`, `wmcpuload`, `wmmemload`, `wmnet`, `wmsystemtray`, `wmpulsemixer`; mais 28 em Aparência > Dockapps (`wmcube`, `wmweather`, `wmcliphist`, `wmglobe`, `wmeyes`...) e o `wmix` |
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
@@ -134,7 +134,7 @@ não parece mais novo.
 
 ```mermaid
 flowchart LR
-  A[big-wm, tabbed-dock,<br/>display-resolution, big-keyboard] -->|CI: pacotes| C[build-iso]
+  A[big-wm, tabbed-dock, clock-calendar,<br/>display-resolution, big-keyboard] -->|CI: pacotes| C[build-iso]
   B[packages<br/>Window Maker, wlmaker, dockapps,<br/>wdm, temas, thunar-git] -->|CI: pacotes| C
   P[iso-profiles<br/>bigcommunity/wmaker] -->|perfil| C
   L[biglinux-livecd<br/>sessão live e instalador] -->|PKGBUILD| B

@@ -23,6 +23,9 @@ xf86-video-intel
 xf86-video-vesa
 # Dock horizontal com abas (estilo OPENSTEP 4.0 beta), nas duas sessões
 big-wm-tabbed-dock
+# Relógio e Calendário no Dock (hora, agenda, lembretes, CalDAV), nas duas
+# sessões; o wmclock fica para quem volta a ele
+big-wm-clock-calendar
 # Teclado na tela, digitação pelo controle e controle na tela de toque
 # (big-windowmaker/big-keyboard); o /dev/uinput vem do game-devices-udev
 big-keyboard
