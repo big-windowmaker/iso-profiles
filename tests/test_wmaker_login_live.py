@@ -61,6 +61,7 @@ def test_live_login_is_wdm_with_the_live_user() -> None:
 
 def test_live_wdm_preselects_the_live_session_and_shows_the_credentials() -> None:
     res = _resources(LIVE / "etc/wdm/wdm-config")
+    assert res["DisplayManager*wdmAutoLogin"] == "true"
     assert res["DisplayManager*wdmDefaultSession"] == "x11/big-wm-live"
     assert res["DisplayManager*wdmUserList"] == "true"
     help_file = res["DisplayManager*wdmHelpFile"]
