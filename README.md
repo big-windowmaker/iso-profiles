@@ -179,12 +179,12 @@ python -m pytest tests     # 98 testes, menos de 1 s
 | `test_wmaker_sob_demanda.py` | ModemManager sob demanda e serviços do usuário que não seguram o login |
 | `test_wmaker_thunar.py` | `thunar-git` no lugar do `thunar`, com os plugins |
 | `test_wmaker_big_keyboard.py` | `big-keyboard` com o `game-devices-udev` (acesso ao `/dev/uinput`) |
-| `test_wmaker_keyring.py` | GNOME Keyring nas duas sessões, para os programas guardarem senhas |
+| `test_wmaker_keyring.py` | o `gnome-keyring` (o chaveiro das duas sessões) está na lista de pacotes |
 | `test_wmaker_coredump.py` | travamentos registrados (`coredumpctl`), com limite de tamanho |
 | `test_wmaker_maquina_teste.py` | firewall ligado, só com Samba, mDNS e SSH, e o `ufw.conf` em ASCII |
-| `test_wmaker_usb_sync.py` | nenhum conflito entre os pacotes da edição e os do `shared/` (sincronização de USB) |
+| `test_wmaker_usb_sync.py` | o `usb-dirty-pages-udev` fora da edição, que já recebe o `udev-usb-sync` do `shared/` (os dois conflitam) |
 | `test_wmaker_utilitarios.py` | Timeshift e Filelight no sistema instalado |
-| `test_wmaker_vesa.py` | placa de vídeo sem driver KMS abre a tela de login pelo VESA |
+| `test_wmaker_vesa.py` | o `xf86-video-vesa` está na lista de pacotes, para a placa sem driver KMS abrir a tela de login |
 
 Os testes também rodam no lint do build-iso antes de cada ISO.
 
