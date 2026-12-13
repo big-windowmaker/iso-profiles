@@ -2,11 +2,12 @@
 
 Big WindowMaker's ISO uses wdm (WINGs Display Manager) as its login screen:
 profile.conf names it (manjaro-tools enables wdm.service in the image) and the
-live user is bigwindowmaker, password big. wdm has no automatic login: the
-screen preselects the user (user list) and the live session "Big WindowMaker
-Live" (startbiglive: setup assistant, then the desktop), and its help (F1)
-shows the credentials. The live overlay holds the live-only wdm configuration;
-the installed system keeps the one of the wdm package.
+live user is bigwindowmaker, password big. At boot wdm logs that user in
+(wdmAutoLogin) to the live session "Big WindowMaker Live" (startbiglive: setup
+assistant, then the desktop); after a logout the screen preselects the user
+and the session, and its help (F1) shows the credentials. The live overlay
+holds the live-only wdm configuration; the installed system keeps the one of
+the wdm package.
 """
 
 from __future__ import annotations

@@ -63,7 +63,7 @@ wmmoonclock
 wmshutdown
 wmudmount
 wmusic
-# Opções extras (Aparência > Dockapps)
+# Opções extras (Configurações > Dockapps)
 wmcube
 pclock
 wmwifi
@@ -71,7 +71,7 @@ wmapmload
 minidock
 minicontrol
 mountapp
-# Mais dockapps clássicos (big-dockapps): Aparência > Dockapps
+# Mais dockapps clássicos (big-dockapps): Configurações > Dockapps
 wmcalc
 wmcalclock
 wmcliphist
