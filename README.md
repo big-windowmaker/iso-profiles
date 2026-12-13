@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/edi%C3%A7%C3%A3o-bigcommunity%2Fwmaker-2d85c6" alt="Edição bigcommunity/wmaker">
   <a href="https://github.com/big-comm/iso-profiles"><img src="https://img.shields.io/badge/upstream-BigCommunity-2d85c6" alt="Upstream: BigCommunity"></a>
-  <img src="https://img.shields.io/badge/ISO-Beta-2d85c6" alt="ISO Beta">
+  <img src="https://img.shields.io/badge/ISO-RC%201-2d85c6" alt="ISO RC 1">
 </p>
 
 <p align="center">
@@ -111,7 +111,7 @@ BigCommunity, BigLinux e Manjaro.
 |---|---|
 | Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `wmake-zones`, `windowmaker`, `wlmaker` |
 | Aparência | `onestepback-gtk-theme` (GTK), `qtstep-kvantum` e `kvantum-qt5` (Qt), `retrothemes-firefox` (Firefox), `gtk-nocsd`, `grub-theme-big-wm`, `plymouth-theme-big-wm` |
-| Dockapps | padrão do Dock: `wmclock`, `wmcpuload`, `wmmemload`, `wmnet`, `wmsystemtray`, `wmpulsemixer`; mais 28 em Aparência > Dockapps (`wmcube`, `wmweather`, `wmcliphist`, `wmglobe`, `wmeyes`...) e o `wmix` |
+| Dockapps | padrão do Dock: o Relógio e Calendário (`big-wm-clock-calendar`), `wmsystemtray`, `wmpulsemixer`, `wmusic`, `wmcpuload`, `wmmemload`, `wmnet`, `wmcliphist` e o ladrilho do `wmake-zones`; mais 27 em Configurações > Dockapps (`wmcube`, `wmweather`, `wmglobe`, `wmeyes`...), o `wmclock` clássico e o `wmix` |
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
 | Tela de login | `wdm`; `lightdm` e `lightdm-slick-greeter` (desabilitados) |
 | Arquivos | `thunar-git` (master do Xfce, com o `libxfce4ui` 4.21 como dependência) e os plugins do Thunar, `tumbler`, `catfish`, `xarchiver` |
@@ -152,7 +152,7 @@ estão em `Packages-Desktop`.
 
 ## Capturas da ISO
 
-Beta 1 em máquina virtual, 27/11/2026:
+RC 1 em máquina virtual, 13/12/2026:
 
 | | |
 |---|---|
