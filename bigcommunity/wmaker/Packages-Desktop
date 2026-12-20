@@ -286,7 +286,6 @@ python-pysmbc
 unarchiver
 xdg-desktop-portal-gtk
 xdg-user-dirs-gtk
-zensu
 
 # System Utilities
 >extra fwupd
