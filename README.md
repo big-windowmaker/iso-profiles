@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/edi%C3%A7%C3%A3o-bigcommunity%2Fwmaker-2d85c6" alt="Edição bigcommunity/wmaker">
   <a href="https://github.com/big-comm/iso-profiles"><img src="https://img.shields.io/badge/upstream-BigCommunity-2d85c6" alt="Upstream: BigCommunity"></a>
-  <img src="https://img.shields.io/badge/ISO-RC%201-2d85c6" alt="ISO RC 1">
+  <img src="https://img.shields.io/badge/ISO-RC%203-2d85c6" alt="ISO RC 3">
 </p>
 
 <p align="center">
