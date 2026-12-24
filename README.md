@@ -101,7 +101,7 @@ find bigcommunity/wmaker -type l -printf '%p -> %l\n'
 
 ## Pacotes da edição
 
-`Packages-Desktop` tem 272 pacotes, agrupados por comentários. Os do Big
+`Packages-Desktop` tem 273 pacotes, agrupados por comentários. Os do Big
 WindowMaker vêm do repositório local montado pelo
 [build-iso](https://github.com/big-windowmaker/build-iso) com os artefatos
 de CI dos repositórios da organização; o resto, dos repositórios
@@ -109,7 +109,7 @@ BigCommunity, BigLinux e Manjaro.
 
 | Grupo | Pacotes |
 |---|---|
-| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `wmake-zones`, `windowmaker`, `wlmaker` |
+| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `big-recovery`, `wmake-zones`, `windowmaker`, `wlmaker` |
 | Aparência | `onestepback-gtk-theme` (GTK), `qtstep-kvantum` e `kvantum-qt5` (Qt), `retrothemes-firefox` (Firefox), `gtk-nocsd`, `grub-theme-big-wm`, `plymouth-theme-big-wm` |
 | Dockapps | padrão do Dock: o Relógio e Calendário (`big-wm-clock-calendar`), `wmsystemtray`, `wmpulsemixer`, `wmusic`, `wmcpuload`, `wmmemload`, `wmnet`, `wmcliphist` e o ladrilho do `wmake-zones`; mais 27 em Configurações > Dockapps (`wmcube`, `wmweather`, `wmglobe`, `wmeyes`...), o `wmclock` clássico e o `wmix` |
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
@@ -134,7 +134,7 @@ não parece mais novo.
 
 ```mermaid
 flowchart LR
-  A[big-wm, tabbed-dock, clock-calendar,<br/>display-resolution, big-keyboard] -->|CI: pacotes| C[build-iso]
+  A[big-wm, tabbed-dock, clock-calendar,<br/>display-resolution, big-keyboard,<br/>big-recovery] -->|CI: pacotes| C[build-iso]
   B[packages<br/>Window Maker, wlmaker, dockapps,<br/>wdm, temas, thunar-git] -->|CI: pacotes| C
   P[iso-profiles<br/>bigcommunity/wmaker] -->|perfil| C
   L[biglinux-livecd<br/>sessão live e instalador] -->|PKGBUILD| B
