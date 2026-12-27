@@ -50,6 +50,9 @@ windowmaker
 wlmaker
 
 # Dockapps
+# Configurações > Central de DockApps e o catálogo que o menu e o login leem
+big-wm-dockapp-center
+big-wm-dockapp-catalog
 wmclock
 wmcpuload
 wmix
@@ -63,7 +66,7 @@ wmmoonclock
 wmshutdown
 wmudmount
 wmusic
-# Opções extras (Configurações > Dockapps)
+# Opções extras (na Central de DockApps)
 wmcube
 pclock
 wmwifi
@@ -71,7 +74,7 @@ wmapmload
 minidock
 minicontrol
 mountapp
-# Mais dockapps clássicos (big-dockapps): Configurações > Dockapps
+# Mais dockapps clássicos (big-dockapps), na Central de DockApps
 wmcalc
 wmcalclock
 wmcliphist

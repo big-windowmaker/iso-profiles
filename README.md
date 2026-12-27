@@ -109,9 +109,9 @@ BigCommunity, BigLinux e Manjaro.
 
 | Grupo | Pacotes |
 |---|---|
-| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `big-recovery`, `wmake-zones`, `windowmaker`, `wlmaker` |
+| Sessões e desktop | `big-wm-session`, `big-wm-wayland`, `big-wm-themes`, `big-wm-name`, `big-wm-tabbed-dock`, `big-wm-clock-calendar`, `big-wm-dockapp-center`, `big-wm-dockapp-catalog`, `big-wm-display-resolution`, `big-wm-lockscreen`, `big-keyboard`, `big-recovery`, `wmake-zones`, `windowmaker`, `wlmaker` |
 | Aparência | `onestepback-gtk-theme` (GTK), `qtstep-kvantum` e `kvantum-qt5` (Qt), `retrothemes-firefox` (Firefox), `gtk-nocsd`, `grub-theme-big-wm`, `plymouth-theme-big-wm` |
-| Dockapps | padrão do Dock: o Relógio e Calendário (`big-wm-clock-calendar`), `wmsystemtray`, `wmpulsemixer`, `wmusic`, `wmcpuload`, `wmmemload`, `wmnet`, `wmcliphist` e o ladrilho do `wmake-zones`; mais 27 em Configurações > Dockapps (`wmcube`, `wmweather`, `wmglobe`, `wmeyes`...), o `wmclock` clássico e o `wmix` |
+| Dockapps | padrão do Dock: o Relógio e Calendário (`big-wm-clock-calendar`), `wmsystemtray`, `wmpulsemixer`, `wmusic`, `wmcpuload`, `wmmemload`, `wmnet`, `wmcliphist` e o ladrilho do `wmake-zones`; mais 27 na Central de DockApps, em Configurações (`wmcube`, `wmweather`, `wmglobe`, `wmeyes`...), o `wmclock` clássico e o `wmix` |
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
 | Tela de login | `wdm`; `lightdm` e `lightdm-slick-greeter` (desabilitados) |
 | Arquivos | [`big-wm-fileviewer`](https://github.com/big-windowmaker/big-wm-fileviewer), que carrega os plugins `thunar-*` pelo `libthunarx`, `tumbler`, `catfish`, `xarchiver` |
@@ -134,7 +134,7 @@ não parece mais novo.
 
 ```mermaid
 flowchart LR
-  A[big-wm, tabbed-dock, clock-calendar,<br/>display-resolution, big-keyboard,<br/>big-recovery] -->|CI: pacotes| C[build-iso]
+  A[big-wm, tabbed-dock, clock-calendar,<br/>dockapp-center, display-resolution, big-keyboard,<br/>big-recovery] -->|CI: pacotes| C[build-iso]
   B[packages<br/>Window Maker, wlmaker, dockapps,<br/>wdm, temas, libthunarx] -->|CI: pacotes| C
   P[iso-profiles<br/>bigcommunity/wmaker] -->|perfil| C
   L[biglinux-livecd<br/>sessão live e instalador] -->|PKGBUILD| B
