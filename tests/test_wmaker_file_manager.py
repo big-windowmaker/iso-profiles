@@ -1,8 +1,8 @@
-"""Big WindowMaker ships thunar-git (Xfce master) as its file manager.
+"""Big WindowMaker ships Big WM FileViewer as its only file manager.
 
-The package comes from big-windowmaker/packages with the libxfce4ui 4.21 it
-needs; it provides and conflicts with thunar, so the plugins below still
-resolve and only one Thunar is installed.
+It depends on libthunarx, which provides and conflicts with thunar: the
+plugins below resolve without the Thunar program, and naming thunar here
+would break the installation.
 """
 
 from __future__ import annotations
@@ -21,10 +21,10 @@ def _names() -> set[str]:
     return names
 
 
-def test_thunar_git_is_the_only_thunar() -> None:
+def test_fileviewer_is_the_only_file_manager() -> None:
     names = _names()
-    assert "thunar-git" in names
-    assert "thunar" not in names
+    assert "big-wm-fileviewer" in names
+    assert not {"thunar", "thunar-git"} & names
     # plugins and thumbnails keep working on top of it
     assert {"thunar-archive-plugin", "thunar-volman", "tumbler"} <= names
 

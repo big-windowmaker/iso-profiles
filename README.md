@@ -114,7 +114,7 @@ BigCommunity, BigLinux e Manjaro.
 | Dockapps | padrão do Dock: o Relógio e Calendário (`big-wm-clock-calendar`), `wmsystemtray`, `wmpulsemixer`, `wmusic`, `wmcpuload`, `wmmemload`, `wmnet`, `wmcliphist` e o ladrilho do `wmake-zones`; mais 27 em Configurações > Dockapps (`wmcube`, `wmweather`, `wmglobe`, `wmeyes`...), o `wmclock` clássico e o `wmix` |
 | Serviços da sessão | `picom`, `polkit-gnome`, `rofi`, `snixembed`, `xss-lock`, `xsecurelock`, `gtklock`, `i3lock`, `fprintd`, `ufw` |
 | Tela de login | `wdm`; `lightdm` e `lightdm-slick-greeter` (desabilitados) |
-| Arquivos | `thunar-git` (master do Xfce, com o `libxfce4ui` 4.21 como dependência) e os plugins do Thunar, `tumbler`, `catfish`, `xarchiver` |
+| Arquivos | [`big-wm-fileviewer`](https://github.com/big-windowmaker/big-wm-fileviewer), que carrega os plugins `thunar-*` pelo `libthunarx`, `tumbler`, `catfish`, `xarchiver` |
 | Aplicativos | Firefox, LibreOffice, Kate, Papers, Spectacle, BigCam, Steam, Filelight (uso do disco), Timeshift (cópias do sistema, vem do `shared/Packages-Root`), apps do BigLinux (`biglinux-settings`, `big-pkg-installer`, `ashyterm`...) |
 
 `Desktop-remove` tira das listas comuns `mesa-demos`, `lib32-mesa-demos`,
@@ -135,7 +135,7 @@ não parece mais novo.
 ```mermaid
 flowchart LR
   A[big-wm, tabbed-dock, clock-calendar,<br/>display-resolution, big-keyboard,<br/>big-recovery] -->|CI: pacotes| C[build-iso]
-  B[packages<br/>Window Maker, wlmaker, dockapps,<br/>wdm, temas, thunar-git] -->|CI: pacotes| C
+  B[packages<br/>Window Maker, wlmaker, dockapps,<br/>wdm, temas, libthunarx] -->|CI: pacotes| C
   P[iso-profiles<br/>bigcommunity/wmaker] -->|perfil| C
   L[biglinux-livecd<br/>sessão live e instalador] -->|PKGBUILD| B
   C -->|buildiso + testes em VM| ISO[(ISO do Big WindowMaker)]
@@ -177,7 +177,7 @@ python -m pytest tests     # 98 testes, menos de 1 s
 | `test_wmaker_pacman_conf.py` | o `pacman.conf` da edição é o do `shared/` mais o `[big-wm]` antes de todos, sem `IgnorePkg`; o `big-wm-keyring` está na lista de pacotes |
 | `test_wmaker_root_theme.py` | programas como root (GParted, Timeshift) com o visual do Window Maker |
 | `test_wmaker_sob_demanda.py` | ModemManager sob demanda e serviços do usuário que não seguram o login |
-| `test_wmaker_thunar.py` | `thunar-git` no lugar do `thunar`, com os plugins |
+| `test_wmaker_file_manager.py` | o Big WM FileViewer como único gerenciador de arquivos, com os plugins do Thunar |
 | `test_wmaker_big_keyboard.py` | `big-keyboard` com o `game-devices-udev` (acesso ao `/dev/uinput`) |
 | `test_wmaker_keyring.py` | o `gnome-keyring` (o chaveiro das duas sessões) está na lista de pacotes |
 | `test_wmaker_coredump.py` | travamentos registrados (`coredumpctl`), com limite de tamanho |
