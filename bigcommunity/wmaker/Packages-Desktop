@@ -50,6 +50,9 @@ windowmaker
 wlmaker
 
 # Dockapps
+# Configurações > Central de DockApps e o catálogo que o menu e o login leem
+big-wm-dockapp-center
+big-wm-dockapp-catalog
 wmclock
 wmcpuload
 wmix
@@ -63,7 +66,7 @@ wmmoonclock
 wmshutdown
 wmudmount
 wmusic
-# Opções extras (Configurações > Dockapps)
+# Opções extras (na Central de DockApps)
 wmcube
 pclock
 wmwifi
@@ -71,7 +74,7 @@ wmapmload
 minidock
 minicontrol
 mountapp
-# Mais dockapps clássicos (big-dockapps): Configurações > Dockapps
+# Mais dockapps clássicos (big-dockapps), na Central de DockApps
 wmcalc
 wmcalclock
 wmcliphist
@@ -129,7 +132,7 @@ filelight
 # Webcam: BigCam (no lugar do guvcview)
 bigcam
 indicator-sound-switcher
-# Editor de texto (o único: o gedit saiu, era duplicado); o Thunar continua com as pastas (inode/directory
+# Editor de texto (o único: o gedit saiu, era duplicado); as pastas abrem no Big WM FileViewer (inode/directory
 # fixado em /etc/xdg/windowmaker-mimeapps.list e wlmaker-mimeapps.list)
 kate
 network-manager-applet
@@ -141,9 +144,10 @@ playerctl
 # Print, Alt+Print e Shift+Print (big-wm-screenshot abre o Spectacle)
 spectacle
 sync-gnome-theme-to-qt
-# Thunar da master do Xfce (repositório big-windowmaker/packages, com o
-# libxfce4ui 4.21 que ele pede); provides/conflicts thunar
-thunar-git
+# Gerenciador de arquivos: o File Viewer do NeXTSTEP sobre o código do Thunar.
+# Traz o libthunarx (repositório big-windowmaker/packages), que faz o papel do
+# pacote thunar para os plugins abaixo; o programa Thunar não entra na ISO
+big-wm-fileviewer
 thunar-archive-plugin
 thunar-media-tags-plugin
 thunar-shares-plugin
@@ -151,7 +155,7 @@ thunar-volman
 thunarx-python
 tumbler
 # tumbler plugins that are installed but stay off without their library:
-# office documents (ODF), EPUB and camera RAW thumbnails in Thunar
+# office documents (ODF), EPUB and camera RAW thumbnails
 libgsf
 libgepub
 libopenraw
