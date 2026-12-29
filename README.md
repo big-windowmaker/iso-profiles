@@ -64,7 +64,8 @@ sessão live e no sistema instalado e o instalador Calamares com o perfil
 | `live-overlay/etc/wdm/` | arquivos da edição | `wdm-config` da live (login automático, sessão padrão `x11/big-wm-live`) e `live-help.txt` (ajuda F1 com usuário e senha) |
 | `live-overlay/usr/share/xsessions/big-wm-live.desktop` | arquivo da edição | a sessão *Big WindowMaker Live*, que executa `startbiglive` |
 | `live-overlay/etc/biglinux-livecd/profile` | arquivo da edição | o perfil `bigwindowmaker` do instalador |
-| `live-overlay/etc/xdg/autostart/big-wm-locker.desktop`, `live-overlay/etc/issue` | arquivos da edição | sem bloqueio de tela automático na live; nome no console |
+| `live-overlay/etc/xdg/autostart/big-wm-locker.desktop`, `live-overlay/etc/skel/.config/big-wm/idle.conf` | arquivos da edição | sem bloqueio de tela automático na live, no X11 e no Wayland: ele cobria o instalador |
+| `live-overlay/etc/issue` | arquivo da edição | nome no console |
 | `live-overlay/usr/share/grub/` | `cfg/*.cfg` são **links** para `shared/`, exceto `kernels.cfg` e `profile.cfg`; `themes/` e `locales/` são da edição | o menu do GRUB da live com o nome e o tema do Big WindowMaker |
 | `grub-i18n/gerar.sh` | arquivo da edição | regenera `kernels.cfg` e os `.mo` da edição a partir de `shared/` |
 | `live-overlay/usr/{bin,lib}`, `live-overlay/usr/share/{calamares,libalpm}`, `live-overlay/etc/{fstab,localtime,systemd,pacman.conf}` | **links** para `shared/` | arquivos comuns da live |

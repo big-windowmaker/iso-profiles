@@ -93,3 +93,13 @@ def test_no_old_live_user_left_in_the_edition() -> None:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         assert not re.search(r"\b(autologin-user|username|AutomaticLogin)=\"?community\b", text), path
+
+
+def test_live_session_never_locks_by_itself() -> None:
+    # The X11 session locks through big-wm-locker, wlmaker by LockAfter.
+    locker = configparser.ConfigParser(interpolation=None)
+    locker.optionxform = str
+    locker.read(LIVE / "etc/xdg/autostart/big-wm-locker.desktop", encoding="utf-8")
+    assert locker["Desktop Entry"]["Hidden"] == "true"
+    idle = (LIVE / "etc/skel/.config/big-wm/idle.conf").read_text(encoding="utf-8")
+    assert "LockAfter=0" in idle.splitlines()
