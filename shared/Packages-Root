@@ -130,6 +130,10 @@ grub-theme-community
 timeshift
 grub-btrfs-timeshift
 grub-btrfs
+# inotifywait: sem ele o grub-btrfsd, que o grub-btrfs-timeshift habilita
+# quando o Timeshift existe, morre no boot. Virou optdepends do
+# big-grub-config em 30/12/2026, entao quem traz o Timeshift traz ele.
+inotify-tools
 big-first-boot
 plymouth-theme-community
 sbctl
