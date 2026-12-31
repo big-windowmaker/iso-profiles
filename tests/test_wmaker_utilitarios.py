@@ -1,5 +1,9 @@
 """Edição wmaker: o sistema instalado traz o Timeshift e o Filelight.
 
+O inotify-tools vai junto: sem o inotifywait o grub-btrfsd, habilitado
+pelo grub-btrfs-timeshift quando o Timeshift existe, morre no boot
+(falha do Build ISO de 31/12/2026, installed_health).
+
 O instalador descompacta o rootfs (Packages-Root) e o desktopfs
 (Packages-Desktop); os pacotes de Packages-Live ficam só na sessão live.
 """
@@ -16,5 +20,5 @@ def _packages(path: Path) -> set:
 def test_timeshift_e_filelight_no_sistema_instalado():
     instalado = _packages(WMAKER / "Packages-Root") | _packages(WMAKER / "Packages-Desktop")
     removido = _packages(WMAKER / "Root-remove") | _packages(WMAKER / "Desktop-remove")
-    for pacote in ("timeshift", "filelight"):
+    for pacote in ("timeshift", "filelight", "inotify-tools"):
         assert pacote in instalado and pacote not in removido
